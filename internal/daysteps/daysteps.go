@@ -1,14 +1,9 @@
 package daysteps
 
 import (
-	"errors"
-	"fmt"
-	"strconv"
-	"strings"
 	"time"
 
 	"github.com/Yandex-Practicum/tracker/internal/personaldata"
-	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type DaySteps struct {
@@ -18,6 +13,7 @@ type DaySteps struct {
 }
 
 func (ds *DaySteps) Parse(datastring string) (err error) {
+ sprint5-final
 	parts := strings.Split(datastring, ",")
 	if len(parts) != 2 {
 		return errors.New("неверный формат данных")
@@ -39,14 +35,22 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return errors.New("продолжительность должна быть больше 0")
 	}
 	ds.Duration = duration
+
+	// TODO: реализовать функцию
+ main
 	return nil
 }
 
 func (ds DaySteps) ActionInfo() (string, error) {
+ sprint5-final
 	dist := spentenergy.Distance(ds.Steps, ds.Height)
 	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 	if err != nil {
 		return "", err
 	}
 	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", ds.Steps, dist, calories), nil
+
+	// TODO: реализовать функцию
+	return "", nil
+ main
 }
