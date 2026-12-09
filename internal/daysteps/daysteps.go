@@ -22,7 +22,6 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if len(parts) != 2 {
 		return errors.New("неверный формат данных")
 	}
-
 	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
 		return err
@@ -40,7 +39,6 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return errors.New("продолжительность должна быть больше 0")
 	}
 	ds.Duration = duration
-
 	return nil
 }
 
@@ -50,7 +48,5 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	if err != nil {
 		return "", err
 	}
-
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
-		ds.Steps, dist, calories), nil
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", ds.Steps, dist, calories), nil
 }
