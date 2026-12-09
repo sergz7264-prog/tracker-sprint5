@@ -1,5 +1,7 @@
 package personaldata
 
+import "fmt"
+
 type Personal struct {
 	Name   string
 	Weight float64
@@ -7,5 +9,5 @@ type Personal struct {
 }
 
 func (p Personal) Print() {
-	// TODO: реализовать функцию
+	fmt.Printf("Имя: %s\nВес: %.2f\nРост: %.2f\n", p.Name, p.Weight, p.Height)
 }
