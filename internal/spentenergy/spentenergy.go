@@ -19,7 +19,6 @@ func Distance(steps int, height float64) float64 {
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// Добавлена проверка отрицательных и нулевых шагов
 	if duration <= 0 || steps <= 0 {
 		return 0
 	}
@@ -31,11 +30,9 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
 		return 0, errors.New("некорректные входные параметры")
 	}
-
 	speed := MeanSpeed(steps, height, duration)
 	minutes := duration.Minutes()
 	calories := (weight * speed * minutes) / minInH
-
 	return calories, nil
 }
 
@@ -43,11 +40,9 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
 		return 0, errors.New("некорректные входные параметры")
 	}
-
 	speed := MeanSpeed(steps, height, duration)
 	minutes := duration.Minutes()
 	calories := (weight * speed * minutes) / minInH
 	calories *= walkingCaloriesCoefficient
-
 	return calories, nil
 }
