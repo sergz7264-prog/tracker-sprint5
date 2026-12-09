@@ -1,9 +1,14 @@
 package trainings
 
 import (
+	"errors"
+	"fmt"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {
@@ -14,7 +19,6 @@ type Training struct {
 }
 
 func (t *Training) Parse(datastring string) (err error) {
- sprint5-final
 	parts := strings.Split(datastring, ",")
 	if len(parts) != 3 {
 		return errors.New("неверный формат данных")
@@ -36,9 +40,6 @@ func (t *Training) Parse(datastring string) (err error) {
 		return errors.New("продолжительность должна быть больше 0")
 	}
 	t.Duration = duration
-
-	// TODO: реализовать функцию
- main
 	return nil
 }
 
@@ -59,6 +60,4 @@ func (t Training) ActionInfo() (string, error) {
 		return "", err
 	}
 	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration.Hours(), dist, speed, calories), nil
-	// TODO: реализовать функцию
-	return "", nil
 }
