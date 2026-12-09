@@ -22,9 +22,11 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if len(parts) != 2 {
 		return errors.New("неверный формат данных")
 	}
+	
 	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
-		return err
+		// Вот та самая доработка, которую просил ментор
+		return fmt.Errorf("неверный формат шагов: %w", err)
 	}
 	if steps <= 0 {
 		return errors.New("количество шагов должно быть больше 0")
@@ -33,7 +35,8 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	duration, err := time.ParseDuration(parts[1])
 	if err != nil {
-		return err
+		// И здесь тоже обернули ошибку
+		return fmt.Errorf("неверный формат продолжительности: %w", err)
 	}
 	if duration <= 0 {
 		return errors.New("продолжительность должна быть больше 0")
