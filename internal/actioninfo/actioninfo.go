@@ -1,12 +1,16 @@
 package actioninfo
 
+import (
+	"fmt"
+	"log"
+)
+
 type DataParser interface {
 	Parse(datastring string) (err error)
 	ActionInfo() (string, error)
 }
 
 func Info(dataset []string, dp DataParser) {
-sprint5-final
 	for _, data := range dataset {
 		err := dp.Parse(data)
 		if err != nil {
@@ -20,7 +24,4 @@ sprint5-final
 		}
 		fmt.Println(info)
 	}
-
-	// TODO: реализовать функцию
-main
 }
